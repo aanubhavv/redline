@@ -18,6 +18,7 @@ public sealed class UserSettings
     public BeforeGame? BeforeGame { get; set; }
     public bool NitroKey { get; set; } = true;
     public bool BrightnessKeys { get; set; } = true;
+    public bool BrightnessOverlay { get; set; } = true;
     public bool KeepInTray { get; set; } = true;
     public bool TrayExplained { get; set; }
     public double CpuFixed { get; set; } = 60;

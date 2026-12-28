@@ -7,7 +7,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <PlatformTarget>x64</PlatformTarget>
-    <Version>0.4.2</Version>
+    <Version>0.4.3</Version>
     <ApplicationIcon>Redline.ico</ApplicationIcon>
     <StartupObject>Redline.Program</StartupObject>
     <!-- The helper runs with full rights, so don't let environment variables load code into it. -->

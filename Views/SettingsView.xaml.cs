@@ -13,7 +13,7 @@ public partial class SettingsView : UserControl
     public SettingsView()
     {
         InitializeComponent();
-        foreach (var box in new[] { Nitro, Bright, KeepTray })
+        foreach (var box in new[] { Nitro, Bright, Overlay, KeepTray })
         {
             box.Checked += (_, _) => Store();
             box.Unchecked += (_, _) => Store();
@@ -33,7 +33,8 @@ public partial class SettingsView : UserControl
     void Store()
     {
         if (_loading) return;
-        (_settings.NitroKey, _settings.BrightnessKeys, _settings.KeepInTray) = (Nitro.IsChecked == true, Bright.IsChecked == true, KeepTray.IsChecked == true);
+        (_settings.NitroKey, _settings.BrightnessKeys, _settings.BrightnessOverlay, _settings.KeepInTray) = (Nitro.IsChecked == true, Bright.IsChecked == true, Overlay.IsChecked == true, KeepTray.IsChecked == true);
+        Overlay.IsEnabled = _settings.BrightnessKeys;   // nothing to show when the keys are off
         Changed?.Invoke();
     }
 
@@ -41,7 +42,8 @@ public partial class SettingsView : UserControl
     {
         _loading = true;
         _settings = settings;
-        (Nitro.IsChecked, Bright.IsChecked, KeepTray.IsChecked) = (settings.NitroKey, settings.BrightnessKeys, settings.KeepInTray);
+        (Nitro.IsChecked, Bright.IsChecked, Overlay.IsChecked, KeepTray.IsChecked) = (settings.NitroKey, settings.BrightnessKeys, settings.BrightnessOverlay, settings.KeepInTray);
+        Overlay.IsEnabled = settings.BrightnessKeys;
         _loading = false;
     }
 

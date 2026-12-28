@@ -7,6 +7,8 @@
       <StackPanel><TextBlock Style="{StaticResource Field}" Text="Nitro key opens Redline"/><TextBlock Style="{StaticResource Dim}" Text="Instead of NitroSense. Press it again to hide the window." Margin="0,4,0,0"/></StackPanel></DockPanel>
     <DockPanel Margin="0,0,0,22"><CheckBox x:Name="Bright" DockPanel.Dock="Right" Style="{StaticResource Switch}" VerticalAlignment="Center" AutomationProperties.Name="Keyboard brightness keys"/>
       <StackPanel><TextBlock Style="{StaticResource Field}" Text="Fn + F9 and Fn + F10 change keyboard brightness"/><TextBlock Style="{StaticResource Dim}" Text="Off, 25, 50, 75 and 100%." Margin="0,4,0,0"/></StackPanel></DockPanel>
+    <DockPanel Margin="0,0,0,22"><CheckBox x:Name="Overlay" DockPanel.Dock="Right" Style="{StaticResource Switch}" VerticalAlignment="Center" AutomationProperties.Name="Show the keyboard brightness overlay"/>
+      <StackPanel><TextBlock Style="{StaticResource Field}" Text="Show the keyboard brightness overlay"/><TextBlock Style="{StaticResource Dim}" Text="The small bar that appears when you press Fn + F9 or Fn + F10." Margin="0,4,0,0"/></StackPanel></DockPanel>
     <DockPanel Margin="0,0,0,22"><CheckBox x:Name="KeepTray" DockPanel.Dock="Right" Style="{StaticResource Switch}" VerticalAlignment="Center" AutomationProperties.Name="Keep running in the tray"/>
       <StackPanel><TextBlock Style="{StaticResource Field}" Text="Keep running in the tray when closed"/><TextBlock Style="{StaticResource Dim}" Text="Needed for fan curves, game profiles and the special keys." Margin="0,4,0,0"/></StackPanel></DockPanel>
     <StackPanel x:Name="UninstallPanel"><Rectangle Style="{StaticResource Line}" Margin="0,0,0,22"/>

@@ -71,7 +71,7 @@ public partial class MainWindow : Window
         _keys.NitroPressed += () => Dispatcher.BeginInvoke(() => { if (IsActive) Close(); else BringUp(); });
         _keys.BrightnessStepped += step => Dispatcher.BeginInvoke(() =>
         {
-            if (LightPage.StepBrightness(step) is { } percent) _display.ShowBrightness(percent);
+            if (LightPage.StepBrightness(step) is { } percent) { if (_settings.BrightnessOverlay) _display.ShowBrightness(percent); }
             else _display.ShowMessage("Open Redline and turn on controls first");
         });
         _ = WatchGamesAsync();
