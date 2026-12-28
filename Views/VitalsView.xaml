@@ -35,7 +35,7 @@
     <Border Grid.Row="1" Grid.Column="3" Style="{StaticResource Card}"><DockPanel><TextBlock DockPanel.Dock="Top" Style="{StaticResource CardTitle}" Text="YOUR SETTINGS"/>
       <StackPanel VerticalAlignment="Center">
         <DockPanel Margin="0,0,0,18"><Button x:Name="FanModeButton" DockPanel.Dock="Right" Style="{StaticResource Outlined}" Width="112"/><TextBlock Text="Fan mode" Style="{StaticResource Field}" VerticalAlignment="Center"/></DockPanel>
-        <DockPanel><TextBlock x:Name="Plan" DockPanel.Dock="Right" Style="{StaticResource Dim}" VerticalAlignment="Center"/><TextBlock Text="Power plan" Style="{StaticResource Field}"/></DockPanel>
+        <DockPanel><Button x:Name="PowerModeButton" DockPanel.Dock="Right" Style="{StaticResource Outlined}" Width="112"/><TextBlock Text="Power mode" Style="{StaticResource Field}" VerticalAlignment="Center"/></DockPanel>
       </StackPanel></DockPanel></Border>
 
     <Border Grid.Row="2" Grid.ColumnSpan="2" Style="{StaticResource Card}"><DockPanel>

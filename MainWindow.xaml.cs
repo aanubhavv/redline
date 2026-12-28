@@ -49,6 +49,8 @@ public partial class MainWindow : Window
         FansPage.Load(_settings);
         FansPage.SettingsChanged += () => { _gameFan = null; Save(); SendFans(); ShowAcer(); };   // a choice made by hand beats the game's
         LightPage.KeyboardChanged += k => _ = _client.SendAsync(new(Keyboard: k));
+        VitalsPage.FanPicked += PickFan;
+        VitalsPage.PowerPicked += PickPower;
         VitalsPage.FanSettingsRequested += () => OpenPage("fans");
         GamesPage.Load(_settings, () => LightPage.Ready ? LightPage.Current : null);
         GamesPage.Changed += Save;
@@ -218,7 +220,7 @@ public partial class MainWindow : Window
         ConnectButton.Visibility = connected ? Visibility.Collapsed : Visibility.Visible;
         InstallButton.Visibility = here ? Visibility.Collapsed : Visibility.Visible;
         AccessText.Text = _acer?.Error ?? (connected ? InstallHint : _message);
-        VitalsPage.ShowFans(_acer, FansView.NameOf(FanInUse), IsActive);
+        VitalsPage.ShowFans(_acer, FanInUse, IsActive);
         FansPage.Show(_acer, connected, _gameFan is { } f ? $"{_game?.Name} is using {FansView.NameOf(f)}. Pick a mode to change it." : null);
         GamesPage.ShowRunning(_game);
         LightPage.Show(_acer, connected, IsActive);

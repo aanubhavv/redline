@@ -8,11 +8,40 @@ namespace Redline.Views;
 public partial class VitalsView : UserControl
 {
     public event Action? FanSettingsRequested;
+    public event Action<FanChoice>? FanPicked;
+    public event Action<PowerMode>? PowerPicked;
+    FanChoice _fan;
+    bool _connected;
 
     public VitalsView()
     {
         InitializeComponent();
-        FanModeButton.Click += (_, _) => FanSettingsRequested?.Invoke();
+        FanModeButton.Click += (_, _) => OpenMenu(FanModeButton, Enum.GetValues<FanChoice>().Select(f => (FansView.NameOf(f), f == _fan, _connected, (Action)(() => FanPicked?.Invoke(f)))));
+        PowerModeButton.Click += (_, _) =>
+        {
+            var now = PowerModes.Current();
+            OpenMenu(PowerModeButton, Enum.GetValues<PowerMode>().Select(m => (m.ToString(), m == now, true, (Action)(() => { PowerPicked?.Invoke(m); ShowPower(null); }))));
+        };
+        ShowPower(null);
+    }
+
+    void OpenMenu(Button button, IEnumerable<(string Name, bool On, bool Enabled, Action Pick)> choices)
+    {
+        var menu = new ContextMenu { Style = (Style)FindResource("Menu"), PlacementTarget = button, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom, MinWidth = button.ActualWidth };
+        foreach (var (name, on, enabled, pick) in choices.Append(("More options", false, true, () => FanSettingsRequested?.Invoke())))
+        {
+            var item = new MenuItem { Header = name, IsChecked = on, IsEnabled = enabled, Style = (Style)FindResource("MenuChoice") };
+            item.Click += (_, _) => pick();
+            menu.Items.Add(item);
+        }
+        menu.IsOpen = true;
+    }
+
+    /// <summary>Shows Redline's mode, as Performance Control does. Windows' own name for the plan is in the tooltip.</summary>
+    void ShowPower(string? plan)
+    {
+        PowerModeButton.Content = PowerModes.Current().ToString().ToUpperInvariant();
+        if (plan is not null) PowerModeButton.ToolTip = $"Windows power plan: {plan}";
     }
 
     public void SetNames(string cpu, string gpu) => (CpuName.Text, GpuName.Text) = (cpu.Replace("AMD ", ""), gpu.Replace("GeForce ", "").Replace(" Laptop GPU", ""));
@@ -50,7 +79,7 @@ public partial class VitalsView : UserControl
         DiskWrite.Text = F(s.DiskWriteMb, "0.0");
         NetDown.Text = F(s.NetDownMbit, "0.0");
         NetUp.Text = F(s.NetUpMbit, "0.0");
-        Plan.Text = s.PowerPlan;
+        ShowPower(s.PowerPlan);
 
         if (s.Battery is { } b)
         {
@@ -97,12 +126,13 @@ public partial class VitalsView : UserControl
         }
     }
 
-    public void ShowFans(AcerReading? acer, string mode, bool active)
+    public void ShowFans(AcerReading? acer, FanChoice mode, bool active)
     {
+        (_fan, _connected) = (mode, acer is not null);
         CpuRpm.Text = F(acer?.CpuRpm, "0");
         GpuRpm.Text = F(acer?.GpuRpm, "0");
         CpuFan.Set(acer?.CpuRpm, active && IsVisible);
         GpuFan.Set(acer?.GpuRpm, active && IsVisible);
-        FanModeButton.Content = mode.ToUpperInvariant();
+        FanModeButton.Content = FansView.NameOf(mode).ToUpperInvariant();
     }
 }

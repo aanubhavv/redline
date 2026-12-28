@@ -150,6 +150,7 @@ public partial class FansView : UserControl
             panel.IsEnabled = connected;
             panel.Opacity = connected ? 1 : 0.4;
         }
+        if (IsVisible && _powerButtons[PowerModes.Current()].IsChecked != true) ShowPower();   // changed outside this page
         VitalsView.ShowTemperature(CpuTemp, r?.CpuTemp);
         VitalsView.ShowTemperature(GpuTemp, r?.GpuTemp is > 0 ? r.GpuTemp : null);
         if (r is { GpuTemp: 0 }) GpuTemp.Text = "Resting";   // the graphics chip is asleep
