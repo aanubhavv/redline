@@ -1,0 +1,26 @@
+<UserControl x:Class="Redline.Views.LightingView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="clr-namespace:Redline.Controls">
+  <Grid Margin="22,0,12,12"><Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <DockPanel Background="{StaticResource Page}"><TextBlock DockPanel.Dock="Top" Text="Preview" Style="{StaticResource Field}" Margin="20,14,0,0"/>
+      <TextBlock DockPanel.Dock="Bottom" Style="{StaticResource Dim}" Text="The preview is approximate. Lighting stays on after you exit Redline." HorizontalAlignment="Center" Margin="0,0,0,12"/>
+      <c:KeyboardPreview x:Name="Preview" Margin="40,4,40,10" MaxWidth="760"/></DockPanel>
+    <Border Grid.Row="1" Background="{StaticResource Black}" Padding="24,18"><StackPanel x:Name="Controls1">
+      <StackPanel x:Name="Effects" Orientation="Horizontal" Margin="0,0,0,16"/>
+      <Rectangle Style="{StaticResource Line}" Margin="0,0,0,16"/>
+      <Grid Height="140"><Grid.ColumnDefinitions><ColumnDefinition Width="1.3*"/><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <StackPanel Margin="0,0,24,0">
+          <StackPanel x:Name="ColourPanel" Margin="0,0,0,16"><TextBlock Text="Color" Style="{StaticResource Field}" Margin="0,0,0,8"/>
+            <DockPanel><TextBox x:Name="Hex" DockPanel.Dock="Right" Width="86" MaxLength="7" Background="{StaticResource Page}" Foreground="{StaticResource Ink}" CaretBrush="{StaticResource Ink}" BorderBrush="{StaticResource Active}" Padding="8,5" FontFamily="Bahnschrift" AutomationProperties.Name="Color code"/>
+              <StackPanel x:Name="Swatches" Orientation="Horizontal"/></DockPanel></StackPanel>
+          <StackPanel x:Name="DirectionPanel" Orientation="Horizontal"><TextBlock Text="Direction" Style="{StaticResource Field}" VerticalAlignment="Center" Margin="0,0,16,0"/>
+            <RadioButton x:Name="ToLeft" Style="{StaticResource Segment}" Content="LEFT" GroupName="Direction"/><RadioButton x:Name="ToRight" Style="{StaticResource Segment}" Content="RIGHT" GroupName="Direction"/></StackPanel>
+        </StackPanel>
+        <Rectangle Grid.Column="1" Width="1" Fill="{StaticResource Active}"/>
+        <StackPanel Grid.Column="2" Margin="24,0,0,0">
+          <DockPanel><TextBlock x:Name="BrightText" DockPanel.Dock="Right" Style="{StaticResource Tech}"/><TextBlock Text="Brightness" Style="{StaticResource Field}"/></DockPanel>
+          <Slider x:Name="Bright" Style="{StaticResource Slide}" Minimum="0" Maximum="100" AutomationProperties.Name="Brightness"/>
+          <StackPanel x:Name="SpeedPanel" Margin="0,16,0,0"><DockPanel><TextBlock x:Name="SpeedText" DockPanel.Dock="Right" Style="{StaticResource Tech}"/><TextBlock Text="Speed" Style="{StaticResource Field}"/></DockPanel>
+            <Slider x:Name="Speed" Style="{StaticResource Slide}" Minimum="1" Maximum="9" IsSnapToTickEnabled="True" TickFrequency="1" AutomationProperties.Name="Effect speed"/></StackPanel>
+        </StackPanel></Grid>
+    </StackPanel></Border>
+  </Grid>
+</UserControl>

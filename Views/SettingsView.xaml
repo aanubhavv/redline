@@ -1,0 +1,16 @@
+<UserControl x:Class="Redline.Views.SettingsView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Border Background="{StaticResource Black}" Margin="22,0,12,12" Padding="40,24"><StackPanel MaxWidth="720" HorizontalAlignment="Left" Width="720">
+    <DockPanel Margin="0,0,0,22"><Button x:Name="InstallButton" DockPanel.Dock="Right" Style="{StaticResource White}" VerticalAlignment="Center"/><CheckBox x:Name="Startup" DockPanel.Dock="Right" Style="{StaticResource Switch}" VerticalAlignment="Center" AutomationProperties.Name="Start with Windows"/>
+      <StackPanel Margin="0,0,30,0"><TextBlock Style="{StaticResource Field}" Text="Start with Windows"/><TextBlock x:Name="InstallNote" Style="{StaticResource Dim}" TextWrapping="Wrap" Margin="0,4,0,0"/></StackPanel></DockPanel>
+    <Rectangle Style="{StaticResource Line}" Margin="0,0,0,22"/>
+    <DockPanel Margin="0,0,0,22"><CheckBox x:Name="Nitro" DockPanel.Dock="Right" Style="{StaticResource Switch}" VerticalAlignment="Center" AutomationProperties.Name="Nitro key opens Redline"/>
+      <StackPanel><TextBlock Style="{StaticResource Field}" Text="Nitro key opens Redline"/><TextBlock Style="{StaticResource Dim}" Text="Instead of NitroSense. Press it again to hide the window." Margin="0,4,0,0"/></StackPanel></DockPanel>
+    <DockPanel Margin="0,0,0,22"><CheckBox x:Name="Bright" DockPanel.Dock="Right" Style="{StaticResource Switch}" VerticalAlignment="Center" AutomationProperties.Name="Keyboard brightness keys"/>
+      <StackPanel><TextBlock Style="{StaticResource Field}" Text="Fn + F9 and Fn + F10 change keyboard brightness"/><TextBlock Style="{StaticResource Dim}" Text="Off, 25, 50, 75 and 100%." Margin="0,4,0,0"/></StackPanel></DockPanel>
+    <DockPanel Margin="0,0,0,22"><CheckBox x:Name="KeepTray" DockPanel.Dock="Right" Style="{StaticResource Switch}" VerticalAlignment="Center" AutomationProperties.Name="Keep running in the tray"/>
+      <StackPanel><TextBlock Style="{StaticResource Field}" Text="Keep running in the tray when closed"/><TextBlock Style="{StaticResource Dim}" Text="Needed for fan curves, game profiles and the special keys." Margin="0,4,0,0"/></StackPanel></DockPanel>
+    <StackPanel x:Name="UninstallPanel"><Rectangle Style="{StaticResource Line}" Margin="0,0,0,22"/>
+      <DockPanel><Button x:Name="UninstallButton" DockPanel.Dock="Right" Style="{StaticResource Outlined}" Content="UNINSTALL" VerticalAlignment="Center"/>
+        <StackPanel><TextBlock Style="{StaticResource Field}" Text="Uninstall Redline"/><TextBlock Style="{StaticResource Dim}" Text="Returns the fans to Auto and brings back your original power plan." Margin="0,4,0,0"/></StackPanel></DockPanel></StackPanel>
+  </StackPanel></Border>
+</UserControl>

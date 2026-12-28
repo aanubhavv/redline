@@ -1,0 +1,22 @@
+<UserControl x:Class="Redline.Views.GamesView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid Margin="22,0,12,12"><Grid.ColumnDefinitions><ColumnDefinition Width="290"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <DockPanel Background="{StaticResource Page}"><DockPanel DockPanel.Dock="Top" Margin="20,16,20,16"><Button x:Name="Add" DockPanel.Dock="Right" Style="{StaticResource White}" Content="ADD GAME"/><TextBlock x:Name="Count" Style="{StaticResource Field}" VerticalAlignment="Center"/></DockPanel>
+      <ScrollViewer VerticalScrollBarVisibility="Auto"><WrapPanel x:Name="Tiles" Margin="20,0,0,0"/></ScrollViewer></DockPanel>
+    <Border Grid.Column="1" Background="{StaticResource Black}" Padding="32,20"><Grid>
+      <StackPanel x:Name="Empty" VerticalAlignment="Center" MaxWidth="420"><TextBlock Text="Add your first game" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center"/>
+        <TextBlock Style="{StaticResource Dim}" FontSize="13" TextWrapping="Wrap" TextAlignment="Center" Margin="0,8,0,0" Text="Choose the game's .exe file, then pick the power, fan and lighting settings it should use. Redline switches to them when the game starts and back when it closes."/></StackPanel>
+      <StackPanel x:Name="Editor">
+        <DockPanel><StackPanel DockPanel.Dock="Right" Orientation="Horizontal"><Button x:Name="Play" Style="{StaticResource White}" Content="PLAY" Margin="0,0,8,0"/><Button x:Name="Remove" Style="{StaticResource Outlined}" Content="REMOVE"/></StackPanel>
+          <TextBox x:Name="GameName" FontSize="20" FontWeight="Bold" Background="Transparent" Foreground="{StaticResource Ink}" CaretBrush="{StaticResource Ink}" BorderThickness="0,0,0,1" BorderBrush="{StaticResource Active}" Margin="0,0,24,0" AutomationProperties.Name="Game name"/></DockPanel>
+        <TextBlock x:Name="PathText" Style="{StaticResource Dim}" TextTrimming="CharacterEllipsis" Margin="0,8,0,0"/>
+        <TextBlock x:Name="Running" FontSize="12" Foreground="{StaticResource Good}" Margin="0,6,0,0"/>
+        <Rectangle Style="{StaticResource Line}" Margin="0,14,0,18"/>
+        <TextBlock Style="{StaticResource Field}" Text="Power Mode" Margin="0,0,0,8"/><WrapPanel x:Name="PowerRow" Margin="0,0,0,24"/>
+        <TextBlock Style="{StaticResource Field}" Text="Fan Mode" Margin="0,0,0,8"/><WrapPanel x:Name="FanRow" Margin="0,0,0,24"/>
+        <TextBlock Style="{StaticResource Field}" Text="Lighting" Margin="0,0,0,8"/>
+        <StackPanel Orientation="Horizontal"><RadioButton x:Name="LightKeep" Style="{StaticResource Segment}" Content="NO CHANGE" GroupName="GameLight"/><RadioButton x:Name="LightUse" Style="{StaticResource Segment}" Content="SAVED LOOK" GroupName="GameLight"/>
+          <Button x:Name="Capture" Style="{StaticResource Outlined}" Content="SAVE CURRENT LIGHTING" Margin="14,0,0,0"/></StackPanel>
+        <TextBlock x:Name="LightNote" Style="{StaticResource Dim}" Margin="0,10,0,0" TextWrapping="Wrap"/>
+      </StackPanel></Grid></Border>
+  </Grid>
+</UserControl>

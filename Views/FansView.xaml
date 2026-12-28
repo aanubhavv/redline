@@ -1,0 +1,41 @@
+<UserControl x:Class="Redline.Views.FansView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="clr-namespace:Redline.Controls">
+  <DockPanel Background="{StaticResource Black}" Margin="22,0,12,12">
+    <StackPanel DockPanel.Dock="Top" Margin="40,14,30,12">
+      <DockPanel Margin="0,0,0,8"><TextBlock x:Name="PowerNote" DockPanel.Dock="Right" Style="{StaticResource Dim}"/><TextBlock Style="{StaticResource Field}" Text="Power Mode"/></DockPanel>
+      <StackPanel x:Name="PowerChoices" Orientation="Horizontal"/>
+    </StackPanel>
+    <Rectangle DockPanel.Dock="Top" Style="{StaticResource Line}" Margin="30,0"/>
+    <StackPanel DockPanel.Dock="Top" Margin="40,12,30,12">
+      <DockPanel Margin="0,0,0,8"><TextBlock x:Name="Status" DockPanel.Dock="Right" Style="{StaticResource Dim}"/><TextBlock Style="{StaticResource Field}" Text="Fan Mode"/></DockPanel>
+      <StackPanel x:Name="Choices" Orientation="Horizontal"/>
+    </StackPanel>
+    <Rectangle DockPanel.Dock="Top" Style="{StaticResource Line}" Margin="30,0"/>
+    <StackPanel DockPanel.Dock="Bottom" Margin="40,10,40,12">
+      <UniformGrid Columns="4">
+        <StackPanel><TextBlock x:Name="CpuTemp" Style="{StaticResource Tech}" FontSize="26" HorizontalAlignment="Center"/><TextBlock Style="{StaticResource Dim}" Text="CPU Temperature" HorizontalAlignment="Center"/></StackPanel>
+        <StackPanel><TextBlock x:Name="GpuTemp" Style="{StaticResource Tech}" FontSize="26" HorizontalAlignment="Center"/><TextBlock Style="{StaticResource Dim}" Text="GPU Temperature" HorizontalAlignment="Center"/></StackPanel>
+        <StackPanel><TextBlock x:Name="CpuNow" Style="{StaticResource Tech}" FontSize="26" HorizontalAlignment="Center"/><TextBlock x:Name="CpuNote" Style="{StaticResource Dim}" HorizontalAlignment="Center"/></StackPanel>
+        <StackPanel><TextBlock x:Name="GpuNow" Style="{StaticResource Tech}" FontSize="26" HorizontalAlignment="Center"/><TextBlock x:Name="GpuNote" Style="{StaticResource Dim}" HorizontalAlignment="Center"/></StackPanel>
+      </UniformGrid>
+      <TextBlock x:Name="Safety" Style="{StaticResource Dim}" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+    </StackPanel>
+    <Rectangle DockPanel.Dock="Bottom" Style="{StaticResource Line}" Margin="30,0"/>
+    <Grid Margin="40,14,40,12">
+      <DockPanel x:Name="CurvePanel">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal"><TextBlock x:Name="Hint" Style="{StaticResource Dim}" VerticalAlignment="Center" Margin="0,0,14,0"/><Button x:Name="ResetCurve" Style="{StaticResource White}" Content="RESET TO DEFAULT"/></StackPanel>
+          <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Field}" Text="Fan Curve" VerticalAlignment="Center" Margin="0,0,16,0"/>
+            <RadioButton x:Name="PickCpu" Style="{StaticResource Segment}" Content="CPU" GroupName="CurveFan" IsChecked="True"/><RadioButton x:Name="PickGpu" Style="{StaticResource Segment}" Content="GPU" GroupName="CurveFan"/></StackPanel>
+        </DockPanel>
+        <c:CurveEditor x:Name="Editor" AutomationProperties.Name="Fan curve"/>
+      </DockPanel>
+      <StackPanel x:Name="FixedPanel" Width="460" VerticalAlignment="Center">
+        <DockPanel><TextBlock x:Name="CpuFixedText" DockPanel.Dock="Right" Style="{StaticResource Tech}"/><TextBlock Style="{StaticResource Field}" Text="CPU Fan Speed" VerticalAlignment="Center"/></DockPanel>
+        <Slider x:Name="CpuFixed" Style="{StaticResource Slide}" Minimum="20" Maximum="100" AutomationProperties.Name="CPU fan speed"/>
+        <DockPanel Margin="0,22,0,0"><TextBlock x:Name="GpuFixedText" DockPanel.Dock="Right" Style="{StaticResource Tech}"/><TextBlock Style="{StaticResource Field}" Text="GPU Fan Speed" VerticalAlignment="Center"/></DockPanel>
+        <Slider x:Name="GpuFixed" Style="{StaticResource Slide}" Minimum="20" Maximum="100" AutomationProperties.Name="GPU fan speed"/>
+      </StackPanel>
+      <StackPanel x:Name="PlainPanel" VerticalAlignment="Center"><TextBlock x:Name="PlainTitle" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center"/><TextBlock x:Name="PlainText" Style="{StaticResource Dim}" FontSize="13" HorizontalAlignment="Center" Margin="0,8,0,0"/></StackPanel>
+    </Grid>
+  </DockPanel>
+</UserControl>
