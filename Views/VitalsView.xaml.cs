@@ -20,7 +20,7 @@ public partial class VitalsView : UserControl
         PowerModeButton.Click += (_, _) =>
         {
             var now = PowerModes.Current();
-            OpenMenu(PowerModeButton, Enum.GetValues<PowerMode>().Select(m => (m.ToString(), m == now, true, (Action)(() => { PowerPicked?.Invoke(m); ShowPower(null); }))));
+            OpenMenu(PowerModeButton, Enum.GetValues<PowerMode>().Select(m => (PowerModes.NameOf(m), m == now, true, (Action)(() => { PowerPicked?.Invoke(m); ShowPower(null); }))));
         };
         ShowPower(null);
     }
@@ -40,7 +40,7 @@ public partial class VitalsView : UserControl
     /// <summary>Shows Redline's mode, as Performance Control does. Windows' own name for the plan is in the tooltip.</summary>
     void ShowPower(string? plan)
     {
-        PowerModeButton.Content = PowerModes.Current().ToString().ToUpperInvariant();
+        PowerModeButton.Content = PowerModes.NameOf(PowerModes.Current()).ToUpperInvariant();
         if (plan is not null) PowerModeButton.ToolTip = $"Windows power plan: {plan}";
     }
 

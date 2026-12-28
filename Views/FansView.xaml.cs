@@ -48,7 +48,7 @@ public partial class FansView : UserControl
         }
         foreach (var (mode, icon, _) in Powers)
         {
-            var button = new RadioButton { Content = mode.ToString(), Tag = icon, Style = (Style)FindResource("Tile"), GroupName = "PowerMode" };
+            var button = new RadioButton { Content = PowerModes.NameOf(mode), Tag = icon, Style = (Style)FindResource("Tile"), GroupName = "PowerMode" };
             button.Checked += (_, _) => { if (!_showingPower) SetPower(mode); };
             _powerButtons[mode] = button;
             PowerChoices.Children.Add(button);

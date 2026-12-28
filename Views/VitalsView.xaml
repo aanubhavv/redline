@@ -34,8 +34,8 @@
       <StackPanel VerticalAlignment="Center"><TextBlock x:Name="Batt" Style="{StaticResource Tech}" FontSize="32" Margin="0,0,0,8"/><ProgressBar x:Name="BattBar" Style="{StaticResource Meter}"/><TextBlock x:Name="BattNote" Style="{StaticResource Dim}" Margin="0,8,0,0"/></StackPanel></DockPanel></Border>
     <Border Grid.Row="1" Grid.Column="3" Style="{StaticResource Card}"><DockPanel><TextBlock DockPanel.Dock="Top" Style="{StaticResource CardTitle}" Text="YOUR SETTINGS"/>
       <StackPanel VerticalAlignment="Center">
-        <DockPanel Margin="0,0,0,18"><Button x:Name="FanModeButton" DockPanel.Dock="Right" Style="{StaticResource Outlined}" Width="112"/><TextBlock Text="Fan mode" Style="{StaticResource Field}" VerticalAlignment="Center"/></DockPanel>
-        <DockPanel><Button x:Name="PowerModeButton" DockPanel.Dock="Right" Style="{StaticResource Outlined}" Width="112"/><TextBlock Text="Power mode" Style="{StaticResource Field}" VerticalAlignment="Center"/></DockPanel>
+        <DockPanel Margin="0,0,0,18"><Button x:Name="FanModeButton" DockPanel.Dock="Right" Style="{StaticResource Outlined}" Width="140"/><TextBlock Text="Fan mode" Style="{StaticResource Field}" VerticalAlignment="Center"/></DockPanel>
+        <DockPanel><Button x:Name="PowerModeButton" DockPanel.Dock="Right" Style="{StaticResource Outlined}" Width="140"/><TextBlock Text="Power mode" Style="{StaticResource Field}" VerticalAlignment="Center"/></DockPanel>
       </StackPanel></DockPanel></Border>
 
     <Border Grid.Row="2" Grid.ColumnSpan="2" Style="{StaticResource Card}"><DockPanel>

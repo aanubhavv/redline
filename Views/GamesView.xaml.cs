@@ -25,7 +25,7 @@ public partial class GamesView : UserControl
     {
         InitializeComponent();
         foreach (PowerMode? mode in new PowerMode?[] { null, PowerMode.Default, PowerMode.Eco, PowerMode.Balanced, PowerMode.Performance })
-            _power.Add((Option(PowerRow, "GamePower", mode?.ToString(), g => g.Power = mode), mode));
+            _power.Add((Option(PowerRow, "GamePower", mode is { } m ? PowerModes.NameOf(m) : null, g => g.Power = mode), mode));
         foreach (FanChoice? fan in Enum.GetValues<FanChoice>().Select(f => (FanChoice?)f).Prepend(null))
             _fan.Add((Option(FanRow, "GameFan", fan is { } f ? FansView.NameOf(f) : null, g => g.Fan = fan), fan));
         Add.Click += (_, _) => AddGame();

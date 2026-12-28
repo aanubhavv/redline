@@ -15,7 +15,7 @@ sealed class Tray : IDisposable
         var fans = new Forms.ToolStripMenuItem("Fan mode");
         foreach (var choice in Enum.GetValues<FanChoice>()) fans.DropDownItems.Add(new Forms.ToolStripMenuItem(FansView.NameOf(choice), null, (_, _) => window.PickFan(choice)) { Tag = choice });
         var power = new Forms.ToolStripMenuItem("Power mode");
-        foreach (var mode in Enum.GetValues<Hardware.PowerMode>()) power.DropDownItems.Add(new Forms.ToolStripMenuItem(mode.ToString(), null, (_, _) => window.PickPower(mode)) { Tag = mode });
+        foreach (var mode in Enum.GetValues<Hardware.PowerMode>()) power.DropDownItems.Add(new Forms.ToolStripMenuItem(Hardware.PowerModes.NameOf(mode), null, (_, _) => window.PickPower(mode)) { Tag = mode });
         menu.Items.AddRange([fans, power, new Forms.ToolStripSeparator()]);
         menu.Items.Add("Exit", null, (_, _) => window.RequestExit());
         menu.Opening += (_, _) =>

@@ -32,6 +32,9 @@ public static class PowerModes
         MinState = new("893dee8e-2bef-41e0-89c6-b55d0929964c"), MaxState = new("bc5038f7-23e0-4960-96da-33abaf5935ec"),
         MaxFrequency = new("75b0ae3f-bce0-45a7-8c89-c9611c25e100");
 
+    /// <summary>The name shown in the app.</summary>
+    public static string NameOf(PowerMode mode) => mode == PowerMode.Default ? "Optimized (Acer)" : mode.ToString();
+
     public static PowerMode Current()
     {
         var active = ActivePlan();
