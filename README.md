@@ -111,3 +111,7 @@ dotnet run --project Tests
 The Acer command formats for this model come from the documentation of [NitroRust](https://github.com/deadnme/NitroRust).
 
 Redline is an independent project and is not affiliated with Acer.
+
+## License
+
+[MIT](LICENSE)
